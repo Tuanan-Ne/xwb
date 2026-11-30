@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f5">
+    <title>Đăng ký | A00 store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f7f5;
+        }
+
+        .register-card {
+            max-width: 520px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="bg-white border-bottom">
+        <nav class="container d-flex align-items-center justify-content-between py-3" aria-label="Điều hướng chính">
+            <a class="d-inline-flex align-items-center gap-2 text-dark text-decoration-none fw-bold fs-5"
+                href="index.html">
+                <span class="brand-mark d-inline-flex align-items-center justify-content-center rounded-3 bg-danger text-white"
+                    aria-hidden="true">A</span>
+                A00 store<sup>®</sup>
+            </a>
+            <a class="link-danger text-decoration-none fw-semibold" href="login.html">← Về trang chủ</a>
+        </nav>
+    </header>
+
+    <main class="container d-flex align-items-center justify-content-center min-vh-100 py-5">
+        <section class="register-card w-100 p-4 p-md-5 bg-white border rounded-4 shadow-sm"
+            aria-labelledby="register-title">
+            <p class="text-danger text-uppercase fw-bold small mb-2">Tạo tài khoản mới</p>
+            <h1 class="h2 fw-bold mb-2" id="register-title">Đăng ký</h1>
+            <p class="text-secondary mb-4">Tham gia A00 store để bắt đầu mua sắm.</p>
+
+            <form action="#" method="post" id="register-form">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="full-name">Họ và tên</label>
+                    <input class="form-control form-control-lg" type="text" id="full-name" name="fullName"
+                        placeholder="Nguyễn Văn A" autocomplete="name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="email">Email</label>
+                    <input class="form-control form-control-lg" type="email" id="email" name="email"
+                        placeholder="ban@email.com" autocomplete="email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="phone">Số điện thoại <span
+                            class="text-secondary fw-normal">(không bắt buộc)</span></label>
+                    <input class="form-control form-control-lg" type="tel" id="phone" name="phone"
+                        placeholder="09xx xxx xxx" autocomplete="tel">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="password">Mật khẩu</label>
+                    <input class="form-control form-control-lg" type="password" id="password" name="password"
+                        placeholder="Tối thiểu 8 ký tự" autocomplete="new-password" minlength="8" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="confirm-password">Xác nhận mật khẩu</label>
+                    <input class="form-control form-control-lg" type="password" id="confirm-password"
+                        name="confirmPassword" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="agree" required>
+                    <label class="form-check-label" for="agree">
+                        Tôi đồng ý với <a class="link-danger text-decoration-none" href="#">điều khoản sử dụng</a>
+                    </label>
+                </div>
+
+                <button class="btn btn-danger btn-lg w-100 fw-semibold" type="submit">Tạo tài khoản</button>
+            </form>
+
+            <p class="text-secondary text-center mt-4 mb-0">
+                Đã có tài khoản? <a class="link-danger fw-semibold text-decoration-none" href="login.html">Đăng nhập</a>
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("register-form");
+        const fullNameInput = document.getElementById("full-name");
+        const emailInput = document.getElementById("email");
+        const phoneInput = document.getElementById("phone");
+        const passwordInput = document.getElementById("password");
+        const confirmPasswordInput = document.getElementById("confirm-password");
+        const submitButton = form.querySelector("button[type='submit']");
+
+        // Khung thông báo, tự tạo bằng JS và đặt phía trên form
+        const thongBao = document.createElement("div");
+        thongBao.setAttribute("role", "alert");
+        form.before(thongBao);
+
+        function hienThongBao(loai, noiDung) {
+            thongBao.className = "alert alert-" + loai;
+            thongBao.textContent = noiDung;
+        }
+
+        // Lấy danh sách tài khoản đã đăng ký
+        function layDanhSachUser() {
+            return JSON.parse(localStorage.getItem("users_Storage")) || [];
+        }
+
+        // ----- Kiểm tra từng ô (dùng setCustomValidity để trình duyệt tự hiện lỗi) -----
+        function validateFullName() {
+            const ten = fullNameInput.value.trim();
+            fullNameInput.setCustomValidity(ten.length < 2 ? "Họ tên cần ít nhất 2 ký tự." : "");
+        }
+
+        function validateEmailUnique() {
+            const email = emailInput.value.trim().toLowerCase();
+            const daCo = layDanhSachUser().some(u => u.email === email);
+            emailInput.setCustomValidity(daCo ? "Email này đã được đăng ký." : "");
+        }
+
+        function validatePhone() {
+            const so = phoneInput.value.replace(/\s/g, "");
+            const hopLe = so === "" || /^(0|\+84)[0-9]{9,10}$/.test(so);
+            phoneInput.setCustomValidity(hopLe ? "" : "Số điện thoại chưa đúng (ví dụ: 0901234567).");
+        }
+
+        function validatePasswordMatch() {
+            const passwordsMatch = passwordInput.value === confirmPasswordInput.value;
+            confirmPasswordInput.setCustomValidity(passwordsMatch ? "" : "Mật khẩu xác nhận chưa khớp.");
+        }
+
+        fullNameInput.addEventListener("input", validateFullName);
+        emailInput.addEventListener("input", validateEmailUnique);
+        phoneInput.addEventListener("input", validatePhone);
+        passwordInput.addEventListener("input", validatePasswordMatch);
+        confirmPasswordInput.addEventListener("input", validatePasswordMatch);
+
+        // ----- Bấm "Tạo tài khoản" -----
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Chạy lại toàn bộ kiểm tra rồi để trình duyệt báo lỗi nếu có
+            validateFullName();
+            validateEmailUnique();
+            validatePhone();
+            validatePasswordMatch();
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const email = emailInput.value.trim().toLowerCase();
+            const users = layDanhSachUser();
+
+            users.push({
+                id: Date.now(),
+                hoTen: fullNameInput.value.trim(),
+                email: email,
+                soDT: phoneInput.value.replace(/\s/g, ""),
+                matKhau: passwordInput.value
+            });
+            localStorage.setItem("users_Storage", JSON.stringify(users));
+
+            hienThongBao("success", "Đăng ký thành công! Đang chuyển sang trang đăng nhập...");
+            submitButton.disabled = true;
+
+            // Chuyển sang trang đăng nhập, điền sẵn email
+            setTimeout(function () {
+                window.location.href = "login.html?email=" + encodeURIComponent(email);
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>

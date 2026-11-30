@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f5">
+    <title>Đăng nhập | A00 store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f7f5;
+        }
+
+        .login-card {
+            max-width: 460px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="bg-white border-bottom">
+        <nav class="container d-flex align-items-center justify-content-between py-3" aria-label="Điều hướng chính">
+            <a class="d-inline-flex align-items-center gap-2 text-dark text-decoration-none fw-bold fs-5"
+                href="index.html">
+                <span
+                    class="brand-mark d-inline-flex align-items-center justify-content-center rounded-3 bg-danger text-white"
+                    aria-hidden="true">A</span>
+                A00 store<sup>®</sup>
+            </a>
+            <a class="link-danger text-decoration-none fw-semibold" href="index.html">← Về trang chủ</a>
+        </nav>
+    </header>
+
+    <main class="container d-flex align-items-center justify-content-center min-vh-100 py-5">
+        <section class="login-card w-100 p-4 p-md-5 bg-white border rounded-4 shadow-sm" aria-labelledby="login-title">
+            <p class="text-danger text-uppercase fw-bold small mb-2">Chào mừng trở lại</p>
+            <h1 class="h2 fw-bold mb-2" id="login-title">Đăng nhập</h1>
+            <p class="text-secondary mb-4">Đăng nhập để tiếp tục mua sắm cùng A00 store.</p>
+
+            <form action="#" method="post" id="login-form">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="email">Tài Khoản</label>
+                    <input class="form-control form-control-lg" type="text" id="user" name="user"
+                        placeholder="ban@email.com" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="password">Mật khẩu</label>
+                    <div class="input-group">
+                        <input class="form- control form-control-lg" type="password" id="password" name="password"
+                            placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+                        <button class="btn btn-outline-secondary" type="button" id="toggle-password"
+                            aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="remember">
+                        <label class="form-check-label" for="remember">Ghi nhớ đăng nhập</label>
+                    </div>
+                    <a class="link-danger text-decoration-none text-nowrap" href="#">Quên mật khẩu?</a>
+                </div>
+
+                <button class="btn btn-danger btn-lg w-100 fw-semibold" type="submit">Đăng
+                    nhập</button>
+            </form>
+
+            <p class="text-secondary text-center mt-4 mb-0">
+                Chưa có tài khoản? <a class="link-danger fw-semibold text-decoration-none" href="register.html">Đăng ký
+                    ngay</a>
+            </p>
+        </section>
+    </main>
+
+    <script>
+
+        const loginForm = document.getElementById("login-form");
+        const rememberInput = document.getElementById("remember");
+
+        // Nếu đã đăng nhập thì không cho mở lại trang đăng nhập
+        if (sessionStorage.getItem("dangNhap") === "true"
+            || localStorage.getItem("dangNhap") === "true") {
+            window.location.replace("index.html");
+        }
+
+        rememberInput.checked = localStorage.getItem("ghiNhoDangNhap") === "true";
+
+        // Chức năng hiện / ẩn mật khẩu
+        const passwordInput = document.getElementById("password");
+        const togglePasswordButton = document.getElementById("toggle-password");
+
+        togglePasswordButton.addEventListener("click", function () {
+            const isVisible = passwordInput.type === "text";
+
+            passwordInput.type = isVisible ? "password" : "text";
+            togglePasswordButton.textContent = isVisible ? "Hiện" : "Ẩn";
+            togglePasswordButton.setAttribute(
+                "aria-label",
+                isVisible ? "Hiện mật khẩu" : "Ẩn mật khẩu"
+            );
+            togglePasswordButton.setAttribute("aria-pressed", String(!isVisible));
+        });
+
+        // Hàm băm mật khẩu SHA-256
+        async function maHoa(matKhau) {
+            const data = new TextEncoder().encode(matKhau);
+            const hash = await crypto.subtle.digest("SHA-256", data);
+
+            return Array.from(new Uint8Array(hash))
+                .map(b => b.toString(16).padStart(2, "0"))
+                .join("");
+        }
+
+        // Chức năng đăng nhập
+        async function dangNhap() {
+            var user = document.getElementById("user").value;
+            var pass = document.getElementById("password").value;
+
+            // Mật khẩu 12345 đã được băm SHA-256
+            const matKhauMaHoa = "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5";
+
+            const passHash = await maHoa(pass);
+
+            if (user === "admin" && passHash === matKhauMaHoa) {
+                sessionStorage.setItem("dangNhap", "true");
+
+                if (rememberInput.checked) {
+                    localStorage.setItem("dangNhap", "true");
+                    localStorage.setItem("ghiNhoDangNhap", "true");
+                } else {
+                    localStorage.removeItem("dangNhap");
+                    localStorage.removeItem("ghiNhoDangNhap");
+                }
+
+                alert("Đăng nhập thành công!");
+                window.location.replace("index.html");
+            } else {
+                alert("Sai tài khoản hoặc mật khẩu!");
+            }
+        }
+
+        loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            dangNhap();
+        });
+
+
+    </script>
+      <!-- THÊM MỚI: đăng nhập bằng tài khoản đã đăng ký ở register.html (không sửa code cũ) -->
+    <script>
+        (function () {
+            // Điền sẵn tài khoản nếu vừa đăng ký xong (login.html?email=...)
+            const emailTuUrl = new URLSearchParams(window.location.search).get("email");
+            if (emailTuUrl) {
+                document.getElementById("user").value = emailTuUrl;
+                document.getElementById("password").focus();
+            }
+
+            // Lấy danh sách tài khoản đã đăng ký
+            function layDanhSachUser() {
+                return JSON.parse(localStorage.getItem("users_Storage")) || [];
+            }
+
+            // Bắt sự kiện gửi form trước code cũ (capture) để kiểm tra tài khoản đã đăng ký
+            document.addEventListener("submit", async function (event) {
+                if (event.target.id !== "login-form") {
+                    return;
+                }
+
+                // Chặn code cũ chạy, tự xử lý bên dưới
+                event.preventDefault();
+                event.stopImmediatePropagation();
+
+                const taiKhoan = document.getElementById("user").value.trim().toLowerCase();
+                const matKhau = document.getElementById("password").value;
+
+                // Dùng lại hàm maHoa() có sẵn, phòng khi mật khẩu được lưu dạng băm
+                let matKhauHash = null;
+                try {
+                    matKhauHash = await maHoa(matKhau);
+                } catch (loi) {
+                    matKhauHash = null;
+                }
+
+                const user = layDanhSachUser().find(function (u) {
+                    return u.email === taiKhoan && (u.matKhau === matKhau || u.matKhau === matKhauHash);
+                });
+
+                if (user) {
+                    const thongTin = JSON.stringify({ id: user.id, hoTen: user.hoTen, email: user.email });
+
+                    sessionStorage.setItem("dangNhap", "true");
+                    sessionStorage.setItem("nguoiDung", thongTin);
+
+                    if (document.getElementById("remember").checked) {
+                        localStorage.setItem("dangNhap", "true");
+                        localStorage.setItem("ghiNhoDangNhap", "true");
+                        localStorage.setItem("nguoiDung", thongTin);
+                    } else {
+                        localStorage.removeItem("dangNhap");
+                        localStorage.removeItem("ghiNhoDangNhap");
+                        localStorage.removeItem("nguoiDung");
+                    }
+
+                    alert("Đăng nhập thành công!");
+                    window.location.replace("index.html");
+                } else {
+                    // Không phải tài khoản đăng ký: chạy hàm cũ (tài khoản admin hoặc báo sai)
+                    dangNhap();
+                }
+            }, true);
+        })();
+    </script>
+</body>
+
+</html>

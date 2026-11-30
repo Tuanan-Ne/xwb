@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- Khúc đầu -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="index.html">A00 store®</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Sản phẩm</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="products.html">Tất cả sản phẩm</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=Áo%20thun">Áo thun</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=Áo%20Polo">Áo Polo</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=Quần%20Jean">Quần Jean</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=Quần%20Short">Quần Short</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="new.html">Hàng Mới <span class="badge bg-danger">New</span></a>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="news.html">Tin Tức</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+                <div class="d-flex gap-3 fs-5">
+                    <a href="#" class="text-dark"><i class="bi bi-search"></i></a>
+                    <a href="login.html" class="text-dark"><i class="bi bi-person"></i></a>
+                    <a href="cart.html" class="text-dark position-relative">
+                        <i class="bi bi-bag"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                            style="font-size: 10px;" id="countCart">
+                            0
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- nội dung -->
+
+    <!-- NỘI DUNG TIN TỨC -->
+    <div class="container my-5">
+
+        <h2 class="text-center fw-bold mb-5">TIN TỨC SỰ KIỆN</h2>
+
+        <!-- TIN NỔI BẬT -->
+        <h4 class="fw-bold border-bottom pb-3 mb-4">TIN NỔI BẬT</h4>
+
+        <div class="row g-4 news">
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0">
+                    <img src="img/news1.png" class="card-img-top" alt="">
+
+                    <div class="card-body px-0">
+                        <p class="text-secondary small">20/11/2026</p>
+
+                        <h5 class="fw-bold">
+                            <a href="#">Xu hướng thời trang nam mới nhất 2026</a>
+                        </h5>
+
+                        <p class="text-secondary">
+                            Khám phá những phong cách thời trang trẻ trung,
+                            năng động dành cho giới trẻ.
+                        </p>
+
+                        <a href="#" class="fw-bold">Xem chi tiết →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0">
+                    <img src="img/news2.png" class="card-img-top" alt="">
+
+                    <div class="card-body px-0">
+                        <p class="text-secondary small">18/11/2026</p>
+
+                        <h5 class="fw-bold">
+                            <a href="#">Ra mắt bộ sưu tập thời trang mới</a>
+                        </h5>
+
+                        <p class="text-secondary">
+                            Những mẫu thiết kế mới phù hợp với phong cách
+                            hiện đại và cá tính.
+                        </p>
+
+                        <a href="#" class="fw-bold">Xem chi tiết →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0">
+                    <img src="img/news3.png" class="card-img-top" alt="">
+
+                    <div class="card-body px-0">
+                        <p class="text-secondary small">15/11/2026</p>
+
+                        <h5 class="fw-bold">
+                            <a href="#">Chương trình ưu đãi tại A00 Store</a>
+                        </h5>
+
+                        <p class="text-secondary">
+                            Cập nhật các chương trình khuyến mãi hấp dẫn
+                            dành cho khách hàng.
+                        </p>
+
+                        <a href="#" class="fw-bold">Xem chi tiết →</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- TIN MỚI NHẤT -->
+        <h4 class="fw-bold border-bottom pb-3 mt-5 mb-4">
+            TIN MỚI NHẤT
+        </h4>
+
+        <div class="row g-4 news">
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0">
+                    <img src="img/news4.png" class="card-img-top" alt="">
+
+                    <div class="card-body px-0">
+                        <p class="text-secondary small">12/11/2026</p>
+                        <h5 class="fw-bold">
+                            <a href="#">Cách phối đồ nam đơn giản nhưng đẹp</a>
+                        </h5>
+                        <p class="text-secondary">
+                            Gợi ý những cách phối đồ đơn giản và đẹp.
+                        </p>
+                        <a href="#" class="fw-bold">Xem chi tiết →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0">
+                    <img src="img/news5.png" class="card-img-top" alt="">
+
+                    <div class="card-body px-0">
+                        <p class="text-secondary small">10/11/2026</p>
+                        <h5 class="fw-bold">
+                            <a href="#">Top những mẫu áo Polo được yêu thích</a>
+                        </h5>
+                        <p class="text-secondary">
+                            Khám phá những mẫu áo Polo dành cho nam.
+                        </p>
+                        <a href="#" class="fw-bold">Xem chi tiết →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 border-0">
+                    <img src="img/news6.png" class="card-img-top" alt="">
+
+                    <div class="card-body px-0">
+                        <p class="text-secondary small">08/11/2026</p>
+                        <h5 class="fw-bold">
+                            <a href="#">Bí quyết lựa chọn quần Jean phù hợp</a>
+                        </h5>
+                        <p class="text-secondary">
+                            Một số mẹo lựa chọn quần Jean khi mua sắm.
+                        </p>
+                        <a href="#" class="fw-bold">Xem chi tiết →</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- PHÂN TRANG -->
+        <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+
+                <li class="page-item active">
+                    <a class="page-link" href="#">1</a>
+                </li>
+
+                <li class="page-item">
+                    <a class="page-link" href="#">2</a>
+                </li>
+
+                <li class="page-item">
+                    <a class="page-link" href="#">3</a>
+                </li>
+
+                <li class="page-item">
+                    <a class="page-link" href="#">Tiếp</a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </div>
+
+
+    <!-- ĐĂNG KÝ NHẬN TIN -->
+    <div class="bg-light py-5 text-center">
+
+        <div class="container">
+
+            <h4 class="fw-bold">ĐĂNG KÝ NHẬN BẢN TIN</h4>
+
+            <p>Nhận thông tin thời trang và ưu đãi mới nhất từ A00 Store.</p>
+
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Nhập email của bạn">
+
+                        <button class="btn btn-dark">
+                            Đăng ký
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+        <script src="js/countCart.js"></script>
+
+    <!-- CHÂN TRANG -->
+    <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h4 class="fw-bold text-uppercase">A00 Store®</h4>
+                    <p class="text-secondary">
+                        Phong cách trẻ trung, năng động.
+                        Tự tin thể hiện cá tính của bạn.
+                    </p>
+
+                    <div class="d-flex gap-3 fs-4">
+                        <a href="#" class="text-white">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="text-white">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-6 col-lg-3">
+                    <h5 class="fw-bold">Danh mục sản phẩm</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="#" class="text-secondary text-decoration-none">
+                                Áo nam
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-secondary text-decoration-none">
+                                Áo nữ
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-secondary text-decoration-none">
+                                Giày thể thao
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-secondary text-decoration-none">
+                                Phụ kiện
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-6 col-lg-3">
+                    <h5 class="fw-bold">Hỗ trợ khách hàng</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="#" class="text-secondary text-decoration-none">
+                                Hướng dẫn mua hàng
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-secondary text-decoration-none">
+                                Chính sách đổi trả
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-secondary text-decoration-none">
+                                Chính sách vận chuyển
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-secondary text-decoration-none">
+                                Câu hỏi thường gặp
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h5 class="fw-bold">Thông tin liên hệ</h5>
+                    <p class="text-secondary mb-2">
+                        <i class="bi bi-telephone me-2"></i>
+                        0123 456 789
+                    </p>
+                    <p class="text-secondary mb-2">
+                        <i class="bi bi-envelope me-2"></i>
+                        support@nikestore.vn
+                    </p>
+                    <p class="text-secondary mb-2">
+                        <i class="bi bi-geo-alt me-2"></i>
+                        TP. Hồ Chí Minh, Việt Nam
+                    </p>
+
+                    <h6 class="fw-bold mt-3">Thanh toán</h6>
+                    <div class="d-flex gap-3 fs-3">
+                        <i class="bi bi-credit-card"></i>
+                        <i class="bi bi-cash-coin"></i>
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <hr class="border-secondary mt-4">
+
+            <div class="text-center text-secondary small">
+                <p class="mb-1">
+                    © 2026 A00 Store®. All rights reserved.
+                </p>
+                <p class="mb-0">
+                    Chính sách bảo mật | Điều khoản sử dụng
+                </p>
+            </div>
+        </div>
+    </footer>

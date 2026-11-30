@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <title>Hàng mới | A00 Store</title>
+</head>
+
+<body>
+     <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="index.html">A00 store®</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Sản phẩm</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="products.html">Tất cả sản phẩm</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=Áo%20thun">Áo thun</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=Áo%20Polo">Áo Polo</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=Quần%20Jean">Quần Jean</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=Quần%20Short">Quần Short</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="new.html">Hàng Mới <span class="badge bg-danger">New</span></a>
+                    </li>
+
+                  <li class="nav-item"><a class="nav-link" href="news.html">Tin Tức</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+
+                <div class="d-flex gap-3 fs-5">
+                    <a href="#" class="text-dark"><i class="bi bi-search"></i></a>
+                    <a href="login.html" class="text-dark"><i class="bi bi-person"></i></a>
+                    <a href="cart.html" class="text-dark position-relative">
+                        <i class="bi bi-bag"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                            style="font-size: 10px;" id="countCart">
+                            0
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="container my-5">
+            <div class="mb-4">
+                <p class="text-danger fw-bold text-uppercase mb-2">New arrivals</p>
+                <h1 class="fw-bold mb-2">Sản phẩm mới cập nhật</h1>
+                <p class="text-secondary mb-0">Khám phá những mẫu mới nhất tại A00 Store.</p>
+            </div>
+            <div class="row g-3" id="new-products"></div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white pt-4 pb-3 mt-5">
+        <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+            <span class="fw-bold">A00 Store®</span>
+            <span class="text-secondary">Phong cách trẻ trung, năng động.</span>
+            <span class="text-secondary small">© 2026 A00 Store®. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script>
+        const newProducts = products.slice(-8).reverse();
+        const productList = document.getElementById("new-products");
+
+        productList.innerHTML = newProducts.map(product =>
+            `<div class="col-6 col-md-3">
+                <div class="product p-2">
+                    <img src="img/${product.img}" alt="${product.name}">
+                    <h3>${product.name}</h3>
+                    <p>${product.describe}</p>
+                    <h4>${product.price.toLocaleString("vi-VN")}đ</h4>
+                    <button type="button" class="btn btn-dark" onclick="addCart(${product.id})">Mua ngay</button>
+                    <button type="button" class="btn btn-outline-dark" onclick="detail(${product.id})">Chi tiết</button>
+                </div>
+            </div>`
+        ).join("");
+
+        function detail(id) {
+            window.location.href = `detail.html?id=${id}`;
+        }
+
+        function addCart(id) {
+            if (!product) {
+                return;
+            }
+
+            const cart = JSON.parse(localStorage.getItem("giohang_Storage")) || [];
+            const cartItem = cart.find(item => item.id === id);
+
+            if (cartItem) {
+                cartItem.sl = (cartItem.sl || 0) + 1;
+            } else {
+                cart.push({ ...product, sl: 1 });
+            }
+
+            localStorage.setItem("giohang_Storage", JSON.stringify(cart));
+            alert("Đã thêm sản phẩm vào giỏ hàng");
+        }
+    </script>
+      <script src="js/countCart.js"></script>
+</body>
+
+</html>
